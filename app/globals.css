@@ -21,6 +21,78 @@
 
 body {
   background: var(--background);
+ 
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+.sphere-gradient {
+  background: radial-gradient(circle at center, rgba(255, 153, 0, 0.15) 0%, transparent 70%);
+  filter: blur(60px);
+  border-radius: 50%;
+  animation: float 8s ease-in-out infinite;
+}
+
+.sphere-gradient-sm {
+  background: radial-gradient(circle at center, rgba(255, 153, 0, 0.1) 0%, transparent 70%);
+  filter: blur(40px);
+  border-radius: 50%;
+  animation: float 12s ease-in-out infinite reverse;
+}
+
+/* Curved Carousel Styles */
+.curved-carousel {
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+
+.carousel-item {
+  transform-style: preserve-3d;
+  transition: all 0.3s ease;
+}
+
+.carousel-item:hover {
+  transform: scale(1.05) translateZ(20px);
+}
+
+/* Smooth scrolling for carousel */
+.carousel-container {
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+}
+
+.carousel-item {
+  scroll-snap-align: center;
+}
+
+/* Hide scrollbar */
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+
+@keyframes scroll-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+/* Only animate on screens larger than phones (md: 768px and up) */
+@media (min-width: 768px) {
+  .animate-scroll-left {
+    animation: scroll-left 40s linear infinite;
+  }
+
+  /* Pause animation on hover on larger screens only */
+  .carousel-pause-on-hover:hover .animate-scroll-left {
+    animation-play-state: paused;
+  }
 }
